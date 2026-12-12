@@ -1,0 +1,394 @@
+-- [[ luacid.dev ]] v0.2.16 decompiled at 2026-12-12T22:45:36Z
+-- Luau bytecode version: 14 | Luau type version: 3
+--!optimize 1
+local module = {}
+local brightYellow: Color3 = Color3.fromRGB(255, 196, 64)
+local function box(scale, tint) -- Luacid: unused: defined but never referenced
+    return {{
+        kit = "Cargo_Crate",
+        scale = scale or 0.72,
+        tint = tint
+    }}
+end
+
+local function case(tint: Color3) -- Luacid: Inlined by compiler; 3 call sites recovered
+    return {{ kit = "Cargo_Case", scale = 0.8, tint = tint }}
+end
+
+module.LIST = {
+    cash_bag = {
+        name = "Closed Money Bag",
+        rarity = 2,
+        exchange = 25000,
+        arrest = 6250,
+        open = 1800,
+        carry = "hands",
+        model = {{ kit = "Cargo_CashBag_01", scale = 1 }},
+        hit = Vector3.new(1.6, 1.4, 1.6)
+    },
+    suitcase_1 = {
+        name = "White Suitcase",
+        rarity = 2,
+        exchange = 25000,
+        arrest = 6250,
+        open = 1800,
+        carry = "right",
+        model = case(Color3.fromRGB(235, 235, 235)),
+        hit = Vector3.new(1.6, 1.6, 2)
+    },
+    suitcase_2 = {
+        name = "Blue Suitcase",
+        rarity = 2,
+        exchange = 25000,
+        arrest = 6250,
+        open = 1800,
+        carry = "right",
+        model = case(Color3.fromRGB(70, 120, 220)),
+        hit = Vector3.new(1.6, 1.6, 2)
+    },
+    suitcase_3 = {
+        name = "Red Suitcase",
+        rarity = 2,
+        exchange = 25000,
+        arrest = 6250,
+        open = 1800,
+        carry = "right",
+        model = case(Color3.fromRGB(215, 60, 55)),
+        hit = Vector3.new(1.6, 1.6, 2)
+    },
+    electronics_common = {
+        name = "Electronics Crate",
+        rarity = 2,
+        exchange = 25000,
+        arrest = 6250,
+        open = 1800,
+        carry = "front",
+        model = {{ kit = "Cargo_Crate", scale = 0.72, tint = nil }},
+        hit = Vector3.new(2.6, 1.4, 2)
+    },
+    electronics = {
+        name = "Electronics Crate",
+        rarity = 4,
+        exchange = 40000,
+        arrest = 10000,
+        open = 1800,
+        carry = "front",
+        model = {{ kit = "Cargo_Crate", scale = 0.72, tint = nil }},
+        hit = Vector3.new(2.6, 1.4, 2)
+    },
+    equip_common = {
+        name = "Equipment Crate",
+        rarity = 2,
+        exchange = 25000,
+        arrest = 6250,
+        open = 1800,
+        carry = "front",
+        model = {{ kit = "Cargo_Crate", scale = 0.72, tint = nil }},
+        hit = Vector3.new(2.6, 1.4, 2)
+    },
+    equip = {
+        name = "Equipment Crate",
+        rarity = 4,
+        exchange = 40000,
+        arrest = 10000,
+        open = 1800,
+        carry = "front",
+        model = {{ kit = "Cargo_Crate", scale = 0.72, tint = nil }},
+        hit = Vector3.new(2.6, 1.4, 2)
+    },
+    jewelry_common = {
+        name = "Jewelry Box",
+        rarity = 2,
+        exchange = 25000,
+        arrest = 6250,
+        open = 1800,
+        carry = "front",
+        model = {{ kit = "Cargo_Crate", scale = 0.5, tint = nil }},
+        hit = Vector3.new(2, 1.2, 1.6)
+    },
+    jewelry = {
+        name = "Jewelry Box",
+        rarity = 4,
+        exchange = 40000,
+        arrest = 10000,
+        open = 1800,
+        carry = "front",
+        model = {{ kit = "Cargo_Crate", scale = 0.5, tint = nil }},
+        hit = Vector3.new(2, 1.2, 1.6)
+    },
+    carparts_common = {
+        name = "Spare Parts Crate",
+        rarity = 2,
+        exchange = 25000,
+        arrest = 6250,
+        open = 1800,
+        carry = "front",
+        model = {{ kit = "Cargo_Crate", scale = 0.72, tint = nil }},
+        hit = Vector3.new(2.6, 1.4, 2)
+    },
+    carparts = {
+        name = "Spare Parts Crate",
+        rarity = 4,
+        exchange = 40000,
+        arrest = 10000,
+        open = 1800,
+        carry = "front",
+        model = {{ kit = "Cargo_Crate", scale = 0.72, tint = nil }},
+        hit = Vector3.new(2.6, 1.4, 2)
+    },
+    ammo_common = {
+        name = "Weapon Parts Box",
+        rarity = 2,
+        exchange = 25000,
+        arrest = 6250,
+        open = 1800,
+        carry = "front",
+        model = {{ kit = "Cargo_MetalBox", scale = Vector3.new(1, 2.2, 1.1) }},
+        hit = Vector3.new(2.4, 1.3, 1.6)
+    },
+    ammo = {
+        name = "Weapon Parts Box",
+        rarity = 4,
+        exchange = 40000,
+        arrest = 10000,
+        open = 1800,
+        carry = "front",
+        model = {{ kit = "Cargo_MetalBox", scale = Vector3.new(1, 2.2, 1.1) }},
+        hit = Vector3.new(2.4, 1.3, 1.6)
+    },
+    weapon_box = {
+        name = "Weapon Parts Box",
+        rarity = 5,
+        exchange = 120000,
+        arrest = 30000,
+        open = 1800,
+        carry = "front",
+        model = {{ kit = "Cargo_MetalBox", scale = Vector3.new(1.15, 2.6, 1.25) }},
+        hit = Vector3.new(2.6, 1.5, 1.8)
+    },
+    safe = {
+        name = "Portable Safe",
+        rarity = 5,
+        exchange = 100000,
+        arrest = 25000,
+        open = 3600,
+        carry = "front",
+        model = {
+            { kit = "Cargo_Safe", scale = 0.42 },
+            { kit = "Cargo_SafeDoor", scale = 0.42, rel = true }
+        },
+        hit = Vector3.new(1.8, 2, 1.6)
+    },
+    safe_legendary = {
+        name = "Expensive Safe",
+        rarity = 6,
+        exchange = 200000,
+        arrest = 50000,
+        open = 3600,
+        carry = "front",
+        model = {
+            { kit = "Cargo_Safe", scale = 0.5, tint = brightYellow },
+            { kit = "Cargo_SafeDoor", scale = 0.5, rel = true, tint = brightYellow }
+        },
+        hit = Vector3.new(2, 2.3, 1.8)
+    },
+    statue = {
+        name = "Golden Statue",
+        rarity = 5,
+        exchange = 250000,
+        arrest = 62500,
+        open = nil,
+        carry = "front",
+        model = {{ kit = "Cargo_Statue", scale = 1.9, tint = brightYellow }},
+        hit = Vector3.new(2, 2.6, 2)
+    },
+    valuable = {
+        name = "Valuable Cargo",
+        rarity = 5,
+        exchange = 150000,
+        arrest = 25000,
+        open = 1800,
+        carry = "front",
+        model = {{ kit = "Cargo_Crate", scale = 0.85, tint = brightYellow }},
+        hit = Vector3.new(3, 1.5, 2.2)
+    }
+}
+
+for _, value in module.LIST do
+    value.takeTime = 0.5
+end
+
+module.RANDOM = {
+    period = 600,
+    chance = 0.15,
+    near = 150,
+    better = 0.2,
+    where = {
+        {
+            "gallery",
+            { cash_bag = 85, statue = 15 }
+        },
+        {
+            "jewelry",
+            { jewelry = 100 }
+        },
+        {
+            "elec",
+            { electronics = 100 }
+        },
+        {
+            "pharm_elec",
+            { electronics = 100 }
+        },
+        {
+            "equipshop",
+            { equip = 100 }
+        },
+        {
+            "weaponshop",
+            { ammo = 100 }
+        },
+        {
+            "police",
+            { ammo = 100 }
+        },
+        {
+            "gas",
+            { carparts = 100 }
+        },
+        {
+            "minimarket",
+            { cash_bag = 100 }
+        },
+        {
+            "cafe",
+            { cash_bag = 100 }
+        },
+        {
+            "pier",
+            { cash_bag = 100 }
+        },
+        {
+            "heist",
+            { cash_bag = 100 }
+        },
+        {
+            "hotel",
+            { suitcase_1 = 34, suitcase_2 = 33, suitcase_3 = 33 }
+        },
+        {
+            "resort",
+            { suitcase_1 = 29, suitcase_2 = 28, suitcase_3 = 28, safe = 13, safe_legendary = 2 }
+        },
+        {
+            "villas",
+            {
+                suitcase_1 = 17,
+                suitcase_2 = 17,
+                suitcase_3 = 16,
+                jewelry = 30,
+                safe = 18,
+                safe_legendary = 2
+            }
+        }
+    }
+}
+
+function module.pick(arg1, Random)
+    local var1 = nil
+    for _, value in module.RANDOM.where do
+        if arg1:sub(1, #value[1]) == value[1] then
+            var1 = value[2]
+            break
+        end
+    end
+
+    if not var1 then
+        return nil
+    end
+
+    local num1 = 0
+    for _, value in var1 do
+        num1 += value
+    end
+
+    local var2 = Random:NextNumber() * num1
+    local var3 = nil
+    local tbl1 = {}
+    for value in var1 do
+        table.insert(tbl1, value)
+    end
+
+    table.sort(tbl1)
+    for _, value in tbl1 do
+        var2 -= var1[value]
+        if var2 <= 0 then
+            var3 = value
+            break
+        end
+    end
+
+    local var4 = var3 or tbl1[#tbl1]
+    if module.LIST[var4 .. "_common"] and Random:NextNumber() >= module.RANDOM.better then
+        var4 ..= "_common"
+    end
+
+    return var4
+end
+
+local function sized(arg1, scale: number?, arg2) -- Luacid: Inlined by compiler; 1 call site recovered
+    local var1 = type(scale) ~= "number" and (scale or Vector3.new(1, 1, 1))
+        or Vector3.new(scale, scale, scale)
+        or scale
+        or Vector3.new(1, 1, 1)
+    return arg1.Size * var1 * (arg2 or 1), var1 * (arg2 or 1)
+end
+
+function module.build(arg1, arg2, arg3, arg4, arg5)
+    local result = {}
+    local var1 = nil
+    local var2 = nil
+    for _, value in arg2 do
+        local var3 = arg1:FindFirstChild(value.kit)
+        if not var3 then
+            continue
+        end
+
+        local varClone = var3:Clone()
+        varClone.Name = "mesh"
+        local varCloneSize, var5 = sized(var3, value.scale, arg5)
+        varClone.Size = varCloneSize
+        local var6 = var3:GetAttribute("Rot") or CFrame.identity
+        if value.rel and var1 then
+            local var7 = var3:GetAttribute("Rel") or CFrame.identity
+            varClone.CFrame = var1.CFrame * (CFrame.new(var7.Position * var2) * var7.Rotation)
+        else
+            local var7 = math.abs(var6.XVector.Y) * varCloneSize.X + math.abs(var6.YVector.Y) * varCloneSize.Y + math.abs(var6.ZVector.Y) * varCloneSize.Z
+            local off = value.off or Vector3.new(0, 0, 0)
+            varClone.CFrame = arg3 * CFrame.new(off.X, var7 / 2 + off.Y, off.Z) * CFrame.Angles(0, math.rad(value.yaw or 0), 0) * var6
+            var2 = var5
+            var1 = varClone
+        end
+
+        if value.tint then
+            local surfaceAppearance = varClone:FindFirstChildOfClass("SurfaceAppearance")
+            if surfaceAppearance then
+                pcall(function()
+                    surfaceAppearance.Color = value.tint
+                end)
+            else
+                varClone.Color = value.tint
+            end
+        end
+
+        varClone.Anchored = true
+        varClone.CanCollide = false
+        varClone.CanTouch = false
+        varClone.CanQuery = false
+        varClone.Parent = arg4
+        table.insert(result, varClone)
+    end
+
+    return result
+end
+return module
